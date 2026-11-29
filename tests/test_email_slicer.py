@@ -21,38 +21,37 @@ def test_slice_email(email: str, expected: tuple[str, str] | None) -> None:
     assert slice_email(email) == expected
 
 
-def test_main_valid_email(
-    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+@pytest.mark.parametrize(
+    ("user_input", "expected_output"),
+    [
+        (
+            "avimax37@gmail.com",
+            "Please enter your Email Id:\n"
+            "Your username is:  avimax37\n"
+            "Your domain is:  gmail.com\n",
+        ),
+        (
+            "not-an-email",
+            "Please enter your Email Id:\nPlease enter a valid Email Id.\n",
+        ),
+        (
+            "  a@b.com \t",
+            "Please enter your Email Id:\n"
+            "Your username is:  a\n"
+            "Your domain is:  b.com\n",
+        ),
+    ],
+    ids=["valid", "invalid", "strips_whitespace"],
+)
+def test_main_output(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    user_input: str,
+    expected_output: str,
 ) -> None:
-    monkeypatch.setattr("builtins.input", lambda: "avimax37@gmail.com")
+    monkeypatch.setattr("builtins.input", lambda: user_input)
     main()
-    assert capsys.readouterr().out == (
-        "Please enter your Email Id:\n"
-        "Your username is:  avimax37\n"
-        "Your domain is:  gmail.com\n"
-    )
-
-
-def test_main_invalid_email(
-    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
-    monkeypatch.setattr("builtins.input", lambda: "not-an-email")
-    main()
-    assert capsys.readouterr().out == (
-        "Please enter your Email Id:\nPlease enter a valid Email Id.\n"
-    )
-
-
-def test_main_strips_whitespace(
-    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
-    monkeypatch.setattr("builtins.input", lambda: "  a@b.com \t")
-    main()
-    assert capsys.readouterr().out == (
-        "Please enter your Email Id:\n"
-        "Your username is:  a\n"
-        "Your domain is:  b.com\n"
-    )
+    assert capsys.readouterr().out == expected_output
 
 
 def test_import_has_no_side_effects(
