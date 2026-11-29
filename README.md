@@ -67,6 +67,30 @@ python hello.py
 
 VS Code or PyCharm can also be used.
 
+<!-- DEVELOPMENT -->
+
+## Development
+
+Requires Python 3.12. Create and activate a virtual environment, then install the dev dependencies:
+
+```
+python -m venv .venv
+# Linux/macOS
+source .venv/bin/activate
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+pip install -r requirements-dev.txt
+```
+
+Run the CLI, the tests and the type check from the repo root:
+
+```
+python emailSlicer.py
+pytest
+mypy --strict emailSlicer.py
+```
+
 <!-- CODE -->
 
 ## Code
