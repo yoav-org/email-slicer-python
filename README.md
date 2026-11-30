@@ -115,6 +115,8 @@ Let's consider the input is **`avimax37@gmail.com`**, so when we write **`email[
 
 This exact same process is followed for **`domain`** also.
 
+The main function, `slice_email`, is documented with a docstring.
+
 <!-- LICENSE -->
 
 ## License
