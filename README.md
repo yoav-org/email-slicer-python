@@ -50,19 +50,18 @@ Use the link to download Visual Studio Code.
 
 Open Command Prompt or Windows PowerShell to start.
 
-```python
-# get into python mode
-python
+```bash
+# create a virtual environment and install dev tools
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install pytest pytest-cov mypy
 
-# create a python script
-hello.py
-print("Hello World")
+# run the script (prompts for an email)
+python email_slicer.py
 
-# go to the file path
-cd <file path>
-
-# run the script
-python hello.py
+# type-check and test (with coverage)
+mypy --strict email_slicer.py
+pytest --cov
 ```
 
 VS Code or PyCharm can also be used.
@@ -72,6 +71,8 @@ VS Code or PyCharm can also be used.
 ## Code
 
 So at first we are going to ask the user to enter the email that is to be sliced.
+
+The logic lives in `email_slicer.py`: `slice_email(email)` returns `(username, domain)` split at the first `@`, or `None`; `main()` handles input and printing.
 
 ```python
 print("Please enter your Email Id:")
