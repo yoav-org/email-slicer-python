@@ -1,3 +1,4 @@
+import runpy
 import subprocess
 import sys
 from pathlib import Path
@@ -82,3 +83,12 @@ def test_main_invalid(
     assert capsys.readouterr().out == (
         "Please enter your Email Id:\nPlease enter a valid Email Id.\n"
     )
+
+
+@pytest.mark.filterwarnings("ignore::RuntimeWarning")
+def test_main_guard_runs_main(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr("builtins.input", lambda: "a@b")
+    runpy.run_module("email_slicer", run_name="__main__")
+    assert "Your domain is:  b\n" in capsys.readouterr().out
