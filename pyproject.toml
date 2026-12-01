@@ -1,0 +1,18 @@
+[project]
+name = "email-slicer"
+version = "0.1.0"
+description = "Split an email address into username and domain."
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--cov=email_slicer --cov-report=term-missing --cov-fail-under=100"
+
+[tool.coverage.run]
+branch = true
+
+[tool.mypy]
+strict = true
+files = ["email_slicer.py", "tests"]
