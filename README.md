@@ -44,6 +44,26 @@ Use the link to download Visual Studio Code.
 
 [![Visual Studio Code][visual studio code-shield]][visual studio code-url]
 
+<!-- PACKAGE -->
+
+## Install and Run (package)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+
+# run
+email-slicer            # or: python -m email_slicer
+
+# test and lint
+pytest
+ruff check
+```
+
+The original script `emailSlicer.py` is kept as the golden reference for parity tests.
+Note: the real output has two spaces after the colon (`Your username is:  avimax37`).
+
 <!-- USAGE -->
 
 ## Usage
