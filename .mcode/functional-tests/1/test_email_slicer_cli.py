@@ -1,8 +1,12 @@
-import os, subprocess, sys, subprocess as sp
+import os
+import subprocess
+import sys
+
 import pytest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 SCRIPT = os.path.join(ROOT, "emailSlicer.py")
+ORIGINAL_SHA = "9913c2c"
 
 
 def run(stdin, script=SCRIPT):
@@ -37,18 +41,25 @@ def test_empty_username_and_domain():
     assert r.stdout == "Please enter your Email Id:\nYour username is:  \nYour domain is:  \n"
 
 
-def test_parity_with_original(tmp_path):
+@pytest.fixture
+def original_script(tmp_path):
+    """Write the pre-refactor emailSlicer.py to a temp file and return its path."""
+    src = subprocess.run(
+        ["git", "show", f"{ORIGINAL_SHA}:emailSlicer.py"],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    ).stdout
     orig = tmp_path / "orig.py"
-    src = sp.run(["git", "show", "9913c2c:emailSlicer.py"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     orig.write_text(src)
+    return str(orig)
+
+
+def test_parity_with_original(original_script):
     for inp in ["jane@example.com\n", "noat\n", "a@b@c\n", "@\n", "  x@y  \n", "u@\n", "@d\n", "ünï@çode.com\n"]:
-        a, b = run(inp, str(orig)), run(inp)
+        a, b = run(inp, original_script), run(inp)
         assert (a.returncode, a.stdout) == (b.returncode, b.stdout), inp
 
 
-def test_empty_stdin_eof_matches_original(tmp_path):
-    orig = tmp_path / "orig.py"
-    orig.write_text(sp.run(["git", "show", "9913c2c:emailSlicer.py"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
-    a, b = run("", str(orig)), run("")
+def test_empty_stdin_eof_matches_original(original_script):
+    a, b = run("", original_script), run("")
     assert a.returncode == b.returncode != 0
     assert "EOFError" in b.stderr
