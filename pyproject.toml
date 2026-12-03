@@ -1,0 +1,23 @@
+[project]
+name = "email-slicer-python"
+version = "0.1.0"
+description = "Slice an email address into username and domain."
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["emailSlicer.py", "tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [".mcode"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
