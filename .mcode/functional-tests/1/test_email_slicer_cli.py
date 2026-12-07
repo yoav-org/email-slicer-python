@@ -1,4 +1,4 @@
-import subprocess, sys, pathlib, tempfile
+import subprocess, sys, pathlib
 import pytest
 
 REPO = pathlib.Path(__file__).resolve().parents[3]
