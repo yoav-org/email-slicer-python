@@ -1,0 +1,13 @@
+[project]
+name = "email-slicer"
+version = "1.0.0"
+description = "Split an email address into username and domain."
+requires-python = ">=3.12"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
