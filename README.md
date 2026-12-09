@@ -32,40 +32,39 @@ Here we got **`avimax37`** as username and **`gmail.com`** as domain.
 
 ## Installation
 
-Use the link to download Python.
+Requires Python 3.11 or newer.
 
-[![Python][python-shield]][python-url]
-
-Use the link to download PyCharm.
-
-[![PyCharm][pycharm-shield]][pycharm-url]
-
-Use the link to download Visual Studio Code.
-
-[![Visual Studio Code][visual studio code-shield]][visual studio code-url]
+```bash
+pip install -e ".[dev]"
+```
 
 <!-- USAGE -->
 
 ## Usage
 
-Open Command Prompt or Windows PowerShell to start.
-
-```python
-# get into python mode
-python
-
-# create a python script
-hello.py
-print("Hello World")
-
-# go to the file path
-cd <file path>
-
-# run the script
-python hello.py
+```bash
+email-slicer
+# or
+python -m email_slicer
 ```
 
-VS Code or PyCharm can also be used.
+The program prompts for an email address and prints its username and domain. Invalid input (missing or repeated `@`, empty parts, a domain without a dot or with invalid labels, or overlong values) prints `Please enter a valid Email Id.` and exits with status 1.
+
+As a library:
+
+```python
+from email_slicer import slice_email
+
+slice_email("avimax37@gmail.com")  # SlicedEmail(username='avimax37', domain='gmail.com')
+```
+
+## Development
+
+```bash
+ruff check && ruff format --check
+mypy --strict src tests
+pytest
+```
 
 <!-- CODE -->
 
