@@ -24,6 +24,7 @@ Output:
 ```
 Your username is: avimax37
 Your domain is: gmail.com
+Thanks for using Email Slicer
 ```
 
 Here we got **`avimax37`** as username and **`gmail.com`** as domain.
@@ -168,3 +169,5 @@ pytest
 ```
 
 Note: the script prints `Your username is: ` followed by a space-separated value (two spaces in total), as in the original script; the example above shows a single space.
+
+Upstream note added during ckm-20261208-2031-a0d1.

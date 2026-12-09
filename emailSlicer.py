@@ -31,7 +31,8 @@ def slice_email(email: str) -> tuple[str, str]:
 def main() -> None:
     """Prompt for an email address and print its username and domain.
 
-    Prints ``Please enter a valid Email Id.`` if the input is not valid.
+    Prints ``Please enter a valid Email Id.`` if the input is not valid, then
+    always prints a farewell line.
     """
     print("Please enter your Email Id:")
     email = input().strip()
@@ -39,9 +40,10 @@ def main() -> None:
         username, domain = slice_email(email)
     except ValueError:
         print("Please enter a valid Email Id.")
-        return
-    print("Your username is: ", username)
-    print("Your domain is: ", domain)
+    else:
+        print("Your username is: ", username)
+        print("Your domain is: ", domain)
+    print("Thanks for using Email Slicer")
 
 
 if __name__ == "__main__":

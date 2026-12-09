@@ -39,6 +39,7 @@ def test_main_valid(monkeypatch, capsys):
         "Please enter your Email Id:\n"
         "Your username is:  avimax37\n"
         "Your domain is:  gmail.com\n"
+        "Thanks for using Email Slicer\n"
     )
 
 
@@ -48,4 +49,5 @@ def test_main_invalid(monkeypatch, capsys, bad):
     main()
     assert capsys.readouterr().out == (
         "Please enter your Email Id:\nPlease enter a valid Email Id.\n"
+        "Thanks for using Email Slicer\n"
     )
