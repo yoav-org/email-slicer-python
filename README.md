@@ -155,3 +155,16 @@ Avinaba Bera
 
 [github-shield]: https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white
 [github-url]: https://github.com/avimax37/email-slicer-python
+
+<!-- DEVELOPMENT -->
+
+## Development
+
+```
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+pytest
+```
+
+Note: the script prints `Your username is: ` followed by a space-separated value (two spaces in total), as in the original script; the example above shows a single space.
