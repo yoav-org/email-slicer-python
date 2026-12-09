@@ -24,6 +24,7 @@ packages = ["src/email_slicer"]
 line-length = 88
 src = ["src", "tests"]
 target-version = "py311"
+extend-exclude = [".mcode"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM"]
