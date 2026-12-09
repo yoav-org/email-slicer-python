@@ -55,7 +55,9 @@ As a library:
 ```python
 from email_slicer import slice_email
 
-slice_email("avimax37@gmail.com")  # SlicedEmail(username='avimax37', domain='gmail.com')
+slice_email(
+    "avimax37@gmail.com"
+)  # SlicedEmail(username='avimax37', domain='gmail.com')
 ```
 
 ## Development
@@ -88,8 +90,8 @@ if email.find("@") != -1:
 Here we are checking if the input string contains **`@`** or not. If it contains **`@`**, then it is considered as a valid email id and we move to the next step, which is slicing the email.
 
 ```python
-username = email[:email.index("@")]
-domain = email[email.index("@") + 1:]
+username = email[: email.index("@")]
+domain = email[email.index("@") + 1 :]
 ```
 
 Now, we print the **`username`** and **`domain`** to show the result.
