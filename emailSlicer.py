@@ -10,3 +10,6 @@ else:
     print("Please enter a valid Email Id.")
 
 # if email contains @ then valid email id otherwise invalid email id
+
+# upstream change: print a farewell
+print("Thanks for using Email Slicer")
