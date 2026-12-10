@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "email-slicer-python"
+version = "0.1.0"
+description = "Slice an email address into its username and domain."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE.md" }
+authors = [{ name = "Avinaba Bera" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy"]
+
+[project.scripts]
+email-slicer = "emailSlicer:main"
+
+[tool.setuptools]
+py-modules = ["emailSlicer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.mypy]
+strict = true

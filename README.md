@@ -32,6 +32,28 @@ Here we got **`avimax37`** as username and **`gmail.com`** as domain.
 
 ## Installation
 
+Requires Python 3.10 or newer (3.12 recommended). Create a virtual environment and install the package with its dev extras:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\\Scripts\\activate
+pip install -e ".[dev]"
+```
+
+Run the slicer with either:
+
+```bash
+python emailSlicer.py
+email-slicer
+```
+
+## Testing
+
+```bash
+pytest
+mypy --strict emailSlicer.py
+```
+
 Use the link to download Python.
 
 [![Python][python-shield]][python-url]
