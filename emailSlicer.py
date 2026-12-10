@@ -1,12 +1,12 @@
 print("Please enter your Email Id:")
-email = input().strip()
+email = input().strip().lower()
 
-if email.find("@") != -1:
-    username = email[:email.index("@")]     # username value = from 0 to index < @
-    domain = email[email.index("@") + 1:]   # domain value = from index > @ to end
+if email.count("@") == 1:
+    username, domain = email.split("@")
     print("Your username is: ", username)
     print("Your domain is: ", domain)
+    print("Your TLD is: ", domain.rsplit(".", 1)[-1])
 else:
     print("Please enter a valid Email Id.")
 
-# if email contains @ then valid email id otherwise invalid email id
+# exactly one @ means a valid email id, otherwise invalid
