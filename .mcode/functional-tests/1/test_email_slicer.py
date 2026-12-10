@@ -7,7 +7,7 @@ NEW = os.path.join(REPO, "emailSlicer.py")
 
 @pytest.fixture(scope="session")
 def orig(tmp_path_factory):
-    src = subprocess.run(["git", "show", "morph_upstream/ckm-20261210-0827-2126-upstream:emailSlicer.py"], cwd=REPO,
+    src = subprocess.run(["git", "show", "origin/ckm-20261210-0827-2126-upstream:emailSlicer.py"], cwd=REPO,
                          capture_output=True, text=True, check=True).stdout
     p = tmp_path_factory.mktemp("orig") / "orig.py"
     p.write_text(src)
