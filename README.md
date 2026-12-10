@@ -32,40 +32,73 @@ Here we got **`avimax37`** as username and **`gmail.com`** as domain.
 
 ## Installation
 
-Use the link to download Python.
+Requires Python 3.11 or newer. Use the link to download Python.
 
 [![Python][python-shield]][python-url]
 
-Use the link to download PyCharm.
+Create a virtual environment and install the package with its development tools:
 
-[![PyCharm][pycharm-shield]][pycharm-url]
+```bash
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+```
 
-Use the link to download Visual Studio Code.
-
-[![Visual Studio Code][visual studio code-shield]][visual studio code-url]
+There are no runtime dependencies.
 
 <!-- USAGE -->
 
 ## Usage
 
-Open Command Prompt or Windows PowerShell to start.
+Command line:
 
-```python
-# get into python mode
-python
-
-# create a python script
-hello.py
-print("Hello World")
-
-# go to the file path
-cd <file path>
-
-# run the script
-python hello.py
+```bash
+email-slicer avimax37@gmail.com      # email as an argument
+email-slicer                         # prompts: Please enter your Email Id:
+email-slicer --json avimax37@gmail.com
+email-slicer --version
+python -m email_slicer avimax37@gmail.com
+python emailSlicer.py                # legacy entry point (thin shim)
 ```
 
-VS Code or PyCharm can also be used.
+`--json` prints `{"username": "avimax37", "domain": "gmail.com"}`.
+
+Library:
+
+```python
+from email_slicer import slice_email, InvalidEmailError
+
+result = slice_email("avimax37@gmail.com")
+print(result.username, result.domain)   # avimax37 gmail.com
+
+try:
+    slice_email("a@b@c")
+except InvalidEmailError:
+    ...
+```
+
+Invalid input prints `Please enter a valid Email Id.` to stderr and exits with status 2.
+
+## Validation rules
+
+Validation is pragmatic rather than a full RFC 5322 implementation:
+
+- Surrounding whitespace is stripped; no whitespace is allowed anywhere else.
+- Exactly one `@`, with a non-empty username and domain.
+- The domain has at least two dot-separated labels, each 1-63 characters of letters, digits and hyphens, not starting or ending with a hyphen.
+- Username at most 64 characters, domain at most 253, whole address at most 254.
+- Plus-tags (`user+tag@example.com`), subdomains and dots in the username are accepted.
+
+Note: the original script accepted any input containing `@`, including `a@b@c` and `@`. These are now rejected.
+
+## Development
+
+```bash
+pytest                # tests
+pytest --cov          # tests with coverage (fails under 95%)
+mypy --strict src     # type checking
+ruff check .          # linting
+```
 
 <!-- CODE -->
 
