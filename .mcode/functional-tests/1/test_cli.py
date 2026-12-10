@@ -1,9 +1,19 @@
-import subprocess, sys, os
+import os
+import subprocess
+import sys
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 EXE = os.path.join(ROOT, ".venv", "bin", "email-slicer")
 
 def run(args, stdin=None, cmd=None):
-    return subprocess.run(cmd or [EXE, *args], input=stdin, capture_output=True, text=True, cwd=ROOT, timeout=30)
+    return subprocess.run(
+        cmd or [EXE, *args],
+        input=stdin,
+        capture_output=True,
+        text=True,
+        cwd=ROOT,
+        timeout=30,
+    )
 
 def test_arg_happy():
     r = run(["john.doe@example.com"])
