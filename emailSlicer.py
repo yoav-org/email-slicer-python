@@ -1,12 +1,14 @@
-print("Please enter your Email Id:")
-email = input().strip()
+"""Legacy entry point; kept as a thin shim around :mod:`email_slicer`."""
 
-if email.find("@") != -1:
-    username = email[:email.index("@")]     # username value = from 0 to index < @
-    domain = email[email.index("@") + 1:]   # domain value = from index > @ to end
-    print("Your username is: ", username)
-    print("Your domain is: ", domain)
-else:
-    print("Please enter a valid Email Id.")
+import sys
+from pathlib import Path
 
-# if email contains @ then valid email id otherwise invalid email id
+try:
+    import email_slicer  # noqa: F401
+except ImportError:
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
+from email_slicer.cli import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())
