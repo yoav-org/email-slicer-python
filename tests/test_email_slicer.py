@@ -1,5 +1,7 @@
 """Tests for emailSlicer."""
 
+import runpy
+
 import pytest
 
 from emailSlicer import (
@@ -74,3 +76,11 @@ def test_main_invalid(
     assert capsys.readouterr().out == (
         "Please enter your Email Id:\nPlease enter a valid Email Id.\n"
     )
+
+
+def test_module_runs_as_script(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr("builtins.input", lambda: "avimax37@gmail.com")
+    runpy.run_module("emailSlicer", run_name="__main__")
+    assert "Your username is:  avimax37" in capsys.readouterr().out
