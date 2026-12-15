@@ -25,6 +25,7 @@ py-modules = ["emailSlicer"]
 [tool.ruff]
 line-length = 88
 target-version = "py312"
+extend-exclude = [".mcode"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP", "B", "D", "ANN", "SIM"]
