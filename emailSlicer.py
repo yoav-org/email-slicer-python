@@ -18,11 +18,14 @@ class EmailParts(NamedTuple):
     domain: str
 
 
-def validate_email(email: str) -> None:
-    """Validate an email address.
+def _parse_email(email: str) -> EmailParts:
+    """Validate an email address and split it into username and domain.
 
     Args:
-        email: The email address to validate.
+        email: The email address to parse.
+
+    Returns:
+        The username (before ``@``) and domain (after ``@``).
 
     Raises:
         InvalidEmailError: If the address is empty, contains whitespace, does
@@ -54,6 +57,19 @@ def validate_email(email: str) -> None:
             raise InvalidEmailError("domain label is too long")
         if label.startswith("-") or label.endswith("-"):
             raise InvalidEmailError("domain label starts or ends with a hyphen")
+    return EmailParts(username, domain)
+
+
+def validate_email(email: str) -> None:
+    """Validate an email address.
+
+    Args:
+        email: The email address to validate.
+
+    Raises:
+        InvalidEmailError: If the address is malformed (see ``_parse_email``).
+    """
+    _parse_email(email)
 
 
 def slice_email(email: str) -> EmailParts:
@@ -68,9 +84,7 @@ def slice_email(email: str) -> EmailParts:
     Raises:
         InvalidEmailError: If the email address is not valid.
     """
-    validate_email(email)
-    username, domain = email.split("@")
-    return EmailParts(username, domain)
+    return _parse_email(email)
 
 
 def main() -> None:
