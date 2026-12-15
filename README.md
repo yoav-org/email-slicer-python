@@ -115,6 +115,28 @@ Let's consider the input is **`avimax37@gmail.com`**, so when we write **`email[
 
 This exact same process is followed for **`domain`** also.
 
+<!-- DEVELOPMENT -->
+
+## Development
+
+Requires Python 3.12+ (standard library only at runtime).
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e .[dev]
+
+python emailSlicer.py     # run the tool
+pytest                    # tests (coverage target: 100%)
+ruff check                # lint
+mypy --strict             # type check
+```
+
+The email is validated: empty input, a missing or repeated `@`, an empty
+username or domain, whitespace, a domain without a dot, empty or hyphen-edged
+domain labels, and over-length parts (64 / 255 / 63 characters for the
+username / domain / label) all print `Please enter a valid Email Id.`
+Inputs the old script accepted, such as `a@b`, are now rejected.
+
 <!-- LICENSE -->
 
 ## License
