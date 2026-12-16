@@ -48,64 +48,59 @@ Use the link to download Visual Studio Code.
 
 ## Usage
 
-Open Command Prompt or Windows PowerShell to start.
+Run the script from the repository root (Python 3.12, standard library only; no install step):
 
-```python
-# get into python mode
-python
-
-# create a python script
-hello.py
-print("Hello World")
-
-# go to the file path
-cd <file path>
-
-# run the script
-python hello.py
+```
+python emailSlicer.py
 ```
 
-VS Code or PyCharm can also be used.
+Enter an email address when prompted.
+
+### Validation rules
+
+After surrounding whitespace is stripped, the address must:
+
+- contain exactly one `@`
+- have a non-empty username and a non-empty domain
+- have a domain containing a dot, with no empty labels (`a..com`, `.com` and `example.` are rejected)
+- contain no whitespace inside the address
+
+Invalid input prints `Please enter a valid Email Id.` and exits with a non-zero status.
+
+Valid examples: `avimax37@gmail.com`, `me+tag@example.com`, `a@b.co`, `me@mail.example.co.uk`
+
+Invalid examples: `userexample.com`, `a@b@example.com`, `@example.com`, `user@`, `user@localhost`, `us er@example.com`, an empty string
+
+### Running the tests
+
+```
+python -m unittest discover -s tests
+```
 
 <!-- CODE -->
 
 ## Code
 
-So at first we are going to ask the user to enter the email that is to be sliced.
+`emailSlicer.py` has three parts:
 
 ```python
-print("Please enter your Email Id:")
-email = input().strip()
+def slice_email(email):
 ```
 
-Here, as usual, we are making use of the **`input()`** function to get the input from the user in form of a string. We will store this input string in **`email`** variable.
-
-Also we are making use of the **`strip()`** function. **`strip()`** function will remove any additional & unwanted spacing on both sides of the input string. So that we can make sure that we have only the email in the input and not any unwanted spaces.
+A pure function: it strips the input, validates it using plain string checks, and returns `(username, domain)`. It raises `ValueError` for invalid input. Importing the module has no side effects.
 
 ```python
-if email.find("@") != -1:
+def main():
 ```
 
-Here we are checking if the input string contains **`@`** or not. If it contains **`@`**, then it is considered as a valid email id and we move to the next step, which is slicing the email.
+Handles the I/O: it prompts for the email, calls `slice_email()`, and prints the username and domain. On `ValueError` it prints `Please enter a valid Email Id.` and calls `sys.exit(1)`.
 
 ```python
-username = email[:email.index("@")]
-domain = email[email.index("@") + 1:]
+if __name__ == "__main__":
+    main()
 ```
 
-Now, we print the **`username`** and **`domain`** to show the result.
-
-```python
-print("Your username is: ", username)
-print("Your domain is: ", domain)
-```
-
-If the input string does not contain **`@`**, then it is considered as an invalid email id and we get out of the loop with a warning message.
-
-```python
-else:
-     print("Please enter a valid Email Id.")
-```
+`main()` only runs when the file is executed as a script. Tests live in `tests/test_email_slicer.py`.
 
 <!-- LOGIC -->
 
