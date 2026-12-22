@@ -77,7 +77,7 @@ To run the tests and checks:
 pip install -e ".[dev]"
 pytest
 ruff check .
-mypy
+mypy emailSlicer.py tests
 ```
 
 VS Code or PyCharm can also be used.
