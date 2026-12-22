@@ -65,6 +65,21 @@ cd <file path>
 python hello.py
 ```
 
+To run the email slicer (Python 3.12+ required):
+
+```
+python emailSlicer.py
+```
+
+To run the tests and checks:
+
+```
+pip install -e ".[dev]"
+pytest
+ruff check .
+mypy
+```
+
 VS Code or PyCharm can also be used.
 
 <!-- CODE -->
