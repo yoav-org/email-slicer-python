@@ -6,6 +6,5 @@ __pycache__/
 build/
 .venv/
 venv/
-__pycache__/
 *.pyc
 *.pyo
