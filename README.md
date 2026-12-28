@@ -160,6 +160,8 @@ python -m unittest -v
 
 On some systems, such as most Linux and macOS installations, you may need to use **`python3`** instead of **`python`**.
 
+The tests are in **`test_emailSlicer.py`**.
+
 <!-- LICENSE -->
 
 ## License
