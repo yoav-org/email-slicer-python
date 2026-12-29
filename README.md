@@ -181,3 +181,4 @@ Avinaba Bera
 
 [github-shield]: https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white
 [github-url]: https://github.com/avimax37/email-slicer-python
+Input validation was added in milestone 1.
