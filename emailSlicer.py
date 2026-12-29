@@ -10,8 +10,9 @@ def slice_email(email: str) -> tuple[str, str]:
 
 def main() -> None:
     print("Please enter your Email Id:")
+    email = input()
     try:
-        username, domain = slice_email(input())
+        username, domain = slice_email(email)
     except ValueError as error:
         print(error)
         return

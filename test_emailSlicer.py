@@ -71,6 +71,12 @@ class MainTests(unittest.TestCase):
     def test_prints_error_for_invalid_input(self):
         self.assertEqual(self.run_main("a@b@c.com"), [PROMPT, ERROR.format(2), ""])
 
+    def test_does_not_catch_decode_errors(self):
+        error = UnicodeDecodeError("utf-8", b"\xe9", 0, 1, "invalid continuation byte")
+        with patch("builtins.input", side_effect=error), redirect_stdout(io.StringIO()):
+            with self.assertRaises(UnicodeDecodeError):
+                main()
+
 
 class ScriptTests(unittest.TestCase):
     def run_python(self, args, stdin):
