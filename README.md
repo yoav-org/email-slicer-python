@@ -71,41 +71,54 @@ VS Code or PyCharm can also be used.
 
 ## Code
 
-So at first we are going to ask the user to enter the email that is to be sliced.
+The program is made of two functions: **`slice_email()`** checks and slices the address, and **`main()`** talks to the user. An email id is valid only if it contains exactly one **`@`**.
 
 ```python
-print("Please enter your Email Id:")
-email = input().strip()
+def slice_email(email: str) -> tuple[str, str]:
+    email = email.strip()
+    count = email.count("@")
+    if count != 1:
+        raise ValueError(f"Please enter a valid Email Id: it must contain exactly one '@' (found {count}).")
 ```
 
-Here, as usual, we are making use of the **`input()`** function to get the input from the user in form of a string. We will store this input string in **`email`** variable.
+**`strip()`** removes the spaces, tabs and newlines on both sides of the input string. Spaces inside the address are left as they are.
 
-Also we are making use of the **`strip()`** function. **`strip()`** function will remove any additional & unwanted spacing on both sides of the input string. So that we can make sure that we have only the email in the input and not any unwanted spaces.
+**`count()`** tells us how many **`@`** characters there are. If there is not exactly one, the function raises a **`ValueError`** that says how many were found.
 
 ```python
-if email.find("@") != -1:
+    username = email[:email.index("@")]     # username value = from 0 to index < @
+    domain = email[email.index("@") + 1:]   # domain value = from index > @ to end
+    return username, domain
 ```
 
-Here we are checking if the input string contains **`@`** or not. If it contains **`@`**, then it is considered as a valid email id and we move to the next step, which is slicing the email.
+Here we slice the string around the **`@`** and return the **`username`** and **`domain`**. The function neither prints nor reads anything, so it can be imported and tested.
 
 ```python
-username = email[:email.index("@")]
-domain = email[email.index("@") + 1:]
+def main() -> None:
+    print("Please enter your Email Id:")
+    try:
+        username, domain = slice_email(input())
+    except ValueError as error:
+        print(error)
+        return
+    print("Your username is: ", username)
+    print("Your domain is: ", domain)
 ```
 
-Now, we print the **`username`** and **`domain`** to show the result.
+**`main()`** asks for the email with the **`input()`** function, then prints either the result or the rejection message, for example:
+
+```
+Please enter a valid Email Id: it must contain exactly one '@' (found 2).
+```
 
 ```python
-print("Your username is: ", username)
-print("Your domain is: ", domain)
+if __name__ == "__main__":
+    main()
 ```
 
-If the input string does not contain **`@`**, then it is considered as an invalid email id and we get out of the loop with a warning message.
+This runs **`main()`** only when the file is run as a script, not when it is imported.
 
-```python
-else:
-     print("Please enter a valid Email Id.")
-```
+Note that this is not full email address validation. The domain format and allowed characters are not checked, and an empty username or domain (such as **`@gmail.com`** or **`user@`**) is accepted.
 
 <!-- LOGIC -->
 
@@ -114,6 +127,18 @@ else:
 Let's consider the input is **`avimax37@gmail.com`**, so when we write **`email[email.index("@"):]`**, our **`index()`** function will interpret it as **`email[:8]`** as our **`@`** is located at index **8**. Now **`email[:8]`** knows that **`@`** is located at index **8**, so now it will keep the part before index **8** and discard the rest. It will store the stripped value in **`username`**.
 
 This exact same process is followed for **`domain`** also.
+
+<!-- TESTS -->
+
+## Running tests
+
+From the repository root, run:
+
+```
+python -m unittest -v
+```
+
+Use `python3` if `python` is not on your path.
 
 <!-- LICENSE -->
 
