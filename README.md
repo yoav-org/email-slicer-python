@@ -83,28 +83,33 @@ Here, as usual, we are making use of the **`input()`** function to get the input
 Also we are making use of the **`strip()`** function. **`strip()`** function will remove any additional & unwanted spacing on both sides of the input string. So that we can make sure that we have only the email in the input and not any unwanted spaces.
 
 ```python
-if email.find("@") != -1:
+if email.find("@") == -1:
+    print("Please enter a valid Email Id. It must contain '@'.")
+elif email.index("@") == 0:
+    print("Please enter a valid Email Id. The username before '@' is empty.")
+elif email.index("@") == len(email) - 1:
+    print("Please enter a valid Email Id. The domain after '@' is empty.")
 ```
 
-Here we are checking if the input string contains **`@`** or not. If it contains **`@`**, then it is considered as a valid email id and we move to the next step, which is slicing the email.
+Before slicing, we check the input in this order, and the first check that fails decides the warning message:
+
+1. The input must contain **`@`**.
+2. The username, which is the part before the first **`@`**, must not be empty.
+3. The domain, which is the part after the first **`@`**, must not be empty.
+
+An invalid input prints only its warning message. If all three checks pass, we move to the next step, which is slicing the email.
 
 ```python
-username = email[:email.index("@")]
-domain = email[email.index("@") + 1:]
+else:
+    username = email[:email.index("@")]
+    domain = email[email.index("@") + 1:]
 ```
 
 Now, we print the **`username`** and **`domain`** to show the result.
 
 ```python
-print("Your username is: ", username)
-print("Your domain is: ", domain)
-```
-
-If the input string does not contain **`@`**, then it is considered as an invalid email id and we get out of the loop with a warning message.
-
-```python
-else:
-     print("Please enter a valid Email Id.")
+    print("Your username is: ", username)
+    print("Your domain is: ", domain)
 ```
 
 <!-- LOGIC -->
