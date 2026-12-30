@@ -1,12 +1,28 @@
-print("Please enter your Email Id:")
-email = input().strip()
-
-if email.find("@") != -1:
+def slice_email(email):
+    if not email:
+        raise ValueError("Please enter a valid Email Id: the input is empty.")
+    if email.count("@") != 1:
+        raise ValueError("Please enter a valid Email Id: it must contain exactly one '@'.")
     username = email[:email.index("@")]     # username value = from 0 to index < @
     domain = email[email.index("@") + 1:]   # domain value = from index > @ to end
-    print("Your username is: ", username)
-    print("Your domain is: ", domain)
-else:
-    print("Please enter a valid Email Id.")
+    return username, domain
 
-# if email contains @ then valid email id otherwise invalid email id
+
+def main():
+    print("Please enter your Email Id:")
+    try:
+        email = input().strip()
+    except EOFError:
+        email = ""
+
+    try:
+        username, domain = slice_email(email)
+    except ValueError as error:
+        print(error)
+    else:
+        print("Your username is: ", username)
+        print("Your domain is: ", domain)
+
+
+if __name__ == "__main__":
+    main()
