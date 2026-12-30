@@ -4,8 +4,10 @@ Expected output is written out literally (including the two spaces after the
 colon) so that any change to the wording or spacing fails the test.
 """
 
+import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 # .mcode/functional-tests/1/<this file> -> repo root
@@ -29,6 +31,41 @@ def run_script(**stdin_kwargs):
         timeout=30,
         **stdin_kwargs,
     )
+    print(f"EXIT={result.returncode}")
+    print(f"STDOUT={result.stdout!r}")
+    print(f"STDERR={result.stderr!r}")
+    return result
+
+
+def run_without_stdin(*python_args):
+    """Run Python with no input stream at all (file descriptor 0 closed).
+
+    This differs from empty input: the child starts with `sys.stdin` set to
+    None, so `input()` raises RuntimeError instead of EOFError.
+    """
+    command = [sys.executable, *python_args]
+    with tempfile.TemporaryFile("w+") as out, tempfile.TemporaryFile("w+") as err:
+        options = {"cwd": REPO_ROOT, "timeout": 30}
+        if sys.platform == "win32":
+            # No preexec_fn on Windows: pass the child a null stdin handle.
+            import msvcrt
+
+            handles = [msvcrt.get_osfhandle(f.fileno()) for f in (out, err)]
+            for handle in handles:
+                os.set_handle_inheritable(handle, True)
+            options["startupinfo"] = subprocess.STARTUPINFO(
+                dwFlags=subprocess.STARTF_USESTDHANDLES,
+                hStdInput=None,
+                hStdOutput=handles[0],
+                hStdError=handles[1],
+            )
+            options["close_fds"] = False
+        else:
+            options.update(stdout=out, stderr=err, preexec_fn=lambda: os.close(0))
+        returncode = subprocess.run(command, **options).returncode
+        out.seek(0)
+        err.seek(0)
+        result = subprocess.CompletedProcess(command, returncode, out.read(), err.read())
     print(f"EXIT={result.returncode}")
     print(f"STDOUT={result.stdout!r}")
     print(f"STDERR={result.stderr!r}")
@@ -65,6 +102,14 @@ class TestEmptyInput:
     def test_cli_closed_input(self):
         # No line at all: the script reads from the null device and hits EOF.
         assert_result(run_script(stdin=subprocess.DEVNULL), PROMPT + EMPTY)
+
+
+    def test_cli_fully_closed_stdin(self):
+        # Guard: prove the child really has no stdin, not merely an empty one.
+        probe = run_without_stdin("-c", "import sys; print(sys.stdin is None)")
+        assert_result(probe, "True\n")
+
+        assert_result(run_without_stdin("emailSlicer.py"), PROMPT + EMPTY)
 
 
 class TestAtSignCount:
