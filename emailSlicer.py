@@ -12,7 +12,7 @@ def main():
     print("Please enter your Email Id:")
     try:
         email = input().strip()
-    except EOFError:
+    except (EOFError, RuntimeError):  # RuntimeError: stdin is fully closed
         email = ""
 
     try:

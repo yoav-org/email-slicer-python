@@ -77,11 +77,11 @@ So at first we are going to ask the user to enter the email that is to be sliced
 print("Please enter your Email Id:")
 try:
     email = input().strip()
-except EOFError:
+except (EOFError, RuntimeError):  # RuntimeError: stdin is fully closed
     email = ""
 ```
 
-Here, as usual, we are making use of the **`input()`** function to get the input from the user in form of a string. We will store this input string in **`email`** variable. If the input is closed before a line is entered, **`input()`** raises **`EOFError`**, which we treat as an empty input.
+Here, as usual, we are making use of the **`input()`** function to get the input from the user in form of a string. We will store this input string in **`email`** variable. If the input is closed before a line is entered, **`input()`** raises **`EOFError`** (or **`RuntimeError`** when there is no input stream at all), which we treat as an empty input.
 
 Also we are making use of the **`strip()`** function. **`strip()`** function will remove any additional & unwanted spacing on both sides of the input string. So that we can make sure that we have only the email in the input and not any unwanted spaces.
 

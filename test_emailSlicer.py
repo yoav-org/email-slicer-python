@@ -1,9 +1,12 @@
+import io
 import subprocess
 import sys
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
-from emailSlicer import slice_email
+from emailSlicer import main, slice_email
 
 SCRIPT = Path(__file__).resolve().parent / "emailSlicer.py"
 
@@ -43,6 +46,18 @@ class SliceEmailTests(unittest.TestCase):
         self.assert_rejected(
             "a@b@c",
             "Please enter a valid Email Id: it must contain exactly one '@'.",
+        )
+
+
+class MainTests(unittest.TestCase):
+    def test_no_stdin(self):
+        output = io.StringIO()
+        with mock.patch.object(sys, "stdin", None), redirect_stdout(output):
+            main()
+        self.assertEqual(
+            output.getvalue(),
+            "Please enter your Email Id:\n"
+            "Please enter a valid Email Id: the input is empty.\n",
         )
 
 
