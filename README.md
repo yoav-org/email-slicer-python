@@ -71,40 +71,61 @@ VS Code or PyCharm can also be used.
 
 ## Code
 
-So at first we are going to ask the user to enter the email that is to be sliced.
+So at first we are going to ask the user to enter the email that is to be sliced. This happens in the **`main()`** function.
 
 ```python
 print("Please enter your Email Id:")
-email = input().strip()
+try:
+    email = input().strip()
+except EOFError:
+    email = ""
 ```
 
-Here, as usual, we are making use of the **`input()`** function to get the input from the user in form of a string. We will store this input string in **`email`** variable.
+Here, as usual, we are making use of the **`input()`** function to get the input from the user in form of a string. We will store this input string in **`email`** variable. If the input is closed before a line is entered, **`input()`** raises **`EOFError`**, which we treat as an empty input.
 
 Also we are making use of the **`strip()`** function. **`strip()`** function will remove any additional & unwanted spacing on both sides of the input string. So that we can make sure that we have only the email in the input and not any unwanted spaces.
 
+The validation and slicing are done by the **`slice_email()`** function.
+
 ```python
-if email.find("@") != -1:
+def slice_email(email):
+    if not email:
+        raise ValueError("Please enter a valid Email Id: the input is empty.")
+    if email.count("@") != 1:
+        raise ValueError("Please enter a valid Email Id: it must contain exactly one '@'.")
 ```
 
-Here we are checking if the input string contains **`@`** or not. If it contains **`@`**, then it is considered as a valid email id and we move to the next step, which is slicing the email.
+Here we apply two checks, in this order: the input must not be empty, and it must contain exactly one **`@`**. If either check fails, we raise a **`ValueError`** carrying the message for the user. These are the only checks: the rest of the address format and the domain are not verified, so an input such as **`a@`** is accepted and gives an empty domain.
 
 ```python
-username = email[:email.index("@")]
-domain = email[email.index("@") + 1:]
+    username = email[:email.index("@")]
+    domain = email[email.index("@") + 1:]
+    return username, domain
 ```
 
-Now, we print the **`username`** and **`domain`** to show the result.
+Back in **`main()`**, we print the **`username`** and **`domain`** to show the result, or the warning message if the input was rejected.
 
 ```python
-print("Your username is: ", username)
-print("Your domain is: ", domain)
-```
-
-If the input string does not contain **`@`**, then it is considered as an invalid email id and we get out of the loop with a warning message.
-
-```python
+try:
+    username, domain = slice_email(email)
+except ValueError as error:
+    print(error)
 else:
-     print("Please enter a valid Email Id.")
+    print("Your username is: ", username)
+    print("Your domain is: ", domain)
+```
+
+Finally, **`main()`** is called only when the file is run as a script, so that the tests can import **`slice_email()`** without being asked for input.
+
+```python
+if __name__ == "__main__":
+    main()
+```
+
+To run the tests, use this command from the project folder:
+
+```
+python -m unittest -v
 ```
 
 <!-- LOGIC -->
